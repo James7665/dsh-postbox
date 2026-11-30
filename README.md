@@ -17,7 +17,15 @@
 
 ## 安装
 
-**从 GitHub 装(推荐,不需要 npm):**
+**从 npm 装(推荐):**
+
+```powershell
+dsh plugin --profile desktop add npm:dsh-postbox
+```
+
+需要钉住版本就写 `npm:dsh-postbox@0.2.2`。
+
+**从 GitHub 装(想跟主干,或 npm 不可达时):**
 
 ```powershell
 dsh plugin --profile desktop add github:<owner>/dsh-postbox
@@ -25,15 +33,14 @@ dsh plugin --profile desktop add github:<owner>/dsh-postbox
 
 把 `<owner>` 换成仓库地址里的账号名(就是本页 URL 里 `github.com/` 后面那一段)。
 
-**从 tarball 装(不想用 git 的话):** 下载 Releases 里的 `dsh-postbox-0.2.1.tgz`,
+**从 tarball 装(不想用 git 的话):** 下载 Releases 里的 `dsh-postbox-0.2.2.tgz`,
 在「设置 → 插件 → 添加插件」里选这个文件。
 
 装完在 **设置 → 插件 → 「邮箱 · Outlook / Hotmail」→ 配置** 里点「立即授权」,
 按设备码提示登录一次即可(账号会写进运行层配置,改账号免重启)。
 
-> 为什么没走 npm:本仓库发布时 `www.npmjs.com` 被 Cloudflare 拦(403),注册/登录都进不去,
-> 所以先用 GitHub 分发;`registry.npmjs.org` 本身是通的,等能登录了再补一次
-> `npm publish --registry https://registry.npmjs.org --access public` 即可,包内容已经就绪。
+> 关于 npm 站点:某些网络下 `www.npmjs.com` 会被 Cloudflare 拦(403),那只影响**浏览/登录**,
+> 不影响安装 —— `dsh plugin add npm:...` 走的是 `registry.npmjs.org`,始终可达。
 
 ## ⚠️ 前置条件(必读,否则一定连不上)
 
