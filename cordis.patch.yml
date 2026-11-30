@@ -1,0 +1,83 @@
+# 插入 mailbox 插件行。
+#
+# ============================ ⚠️ 安装前必读 ============================
+# Outlook.com / Hotmail 账户**必须先在网页端开启 IMAP**,插件才能收信:
+#
+#   https://outlook.com → 设置(齿轮) → 邮件 → 同步电子邮件(Sync email)
+#     → 「POP 和 IMAP」 → 勾选「允许设备和应用使用 IMAP」 → 保存
+#
+# 没开这个开关时所有收信工具都会失败并报:
+#     A0002 NO: User is authenticated but not connected.
+# **这句报错与 OAuth2 授权无关**(同一把令牌走 SMTP 认证是通的),纯粹是邮箱侧
+# 的 IMAP 服务没开。插件只用 IMAP 收信(无 POP3 实现),所以必开 IMAP,POP 随意。
+#
+# ⚠️ Phase 2 待办:这条提醒必须在**配置页/状态页**上显著呈现 —— 插件激活时先探
+#    一次 IMAP,失败即把上面的指引直接显示出来,而不是只回一句协议层报错。
+# =======================================================================
+#
+# 这是「分发」形态:所有细节配置在 config 里给出;
+# 留空的字段全部走 index.js 内的默认值(见 README「默认值」一节)。
+#
+# ====================== 账号现在住在「运行层」 ======================
+# ⚠️ **不要**在这里写 accounts。邮箱账号请用宿主配置页 / mailbox_notify 维护,
+#    它们存在宿主 settings 的运行层里(M6.1 起与配置页同源)。
+#
+# 为什么部署层留空:
+#   · 运行层优先级高于本部署层 —— lib/host-settings.js:98-101 的 resolveSources
+#     判定顺序是 file > host > config > default,运行层有值时部署层永远读不到;
+#     两处都写只会让「改了没生效」变得难以排查。
+#   · 账号增删/改别名是高频维护动作,写运行层可**免重启**即时生效;
+#     写部署层必须重启 DSH 才生效。
+#   · 令牌按 email 独立存放(<profile>/mailbox/tokens/token_<email>.json),
+#     与账号配置放在哪一层无关,所以迁移不丢已授权。
+#
+# 下面这段仅保留作**字段形状参考**(真要写部署层时才照抄):
+#   config:
+#     accounts:
+#       - email: yourname@outlook.com
+#         alias: main
+#         imapHost: outlook.office365.com
+#         imapPort: 993
+#         smtpHost: smtp-mail.outlook.com
+#         smtpPort: 587
+#         defaultFolder: INBOX
+#         scopes:
+#           - https://outlook.office.com/IMAP.AccessAsUser.All
+#           - https://outlook.office.com/SMTP.Send
+#           - offline_access
+#       - email: other@outlook.com
+#     tokenDir: <绝对路径或相对本机的路径>   # 默认 <DSH_PROFILE_DIR>/mailbox/tokens
+#     attachDir: <附件落盘根目录>            # 默认 <DSH_PROFILE_DIR>/mailbox/attachments
+#     bodyLimit: 4000                        # 正文截断字符数
+#
+# tokenDir 本机部署**故意不写**:留空即用插件默认
+# <DSH_PROFILE_DIR>/mailbox/tokens,与其它邮件工具的凭据目录完全隔离
+# —— 两边互不影响(共享同一 token 文件会因 Microsoft refresh token
+# 轮换产生竞争,见 README)。
+#
+# clientId / authority 默认用 Thunderbird 公共 client id 与 consumers
+# 域,面向个人邮箱;有自己注册的 Azure 应用时才覆盖。
+
+# ⚠️ 这一行**必须是 `- insert:` 形式**(它负责"创建"这一行);不能写成顶层普通行。
+#
+# 宿主的 patch 组合语义(`dsh-app-boot/lib/index.js:61-99`):
+#   · `insert:`            = **新增**条目(append,`data.push(...insert)`)
+#   · 无 insert 的普通行    = 只**覆盖已存在**的同 id 条目;**找不到目标就 warn 并跳过**
+#     —— 即普通行永远不会创建行。
+# 而宿主的配置编辑器(`dsh-config-editor/lib/index.js:98`)又只把 profile patch 里的
+# **顶层普通行**当可写目标(它明确跳过带 insert 的行,`:122` 还会做一致性校验)。
+#
+# ⇒ 正确分工(两处都要有,缺一不可):
+#   ① 本文件(包内 patch;**当包被列入 profile 的 `dsh.profile.bundles` 时加载**)用 `insert:` 创建行;
+#   ② profile 的 `cordis.patch.yml` 放一条**顶层普通行** `- id: mailbox / name: … / config: …`,
+#      它是配置页的写入目标。
+# 两处都写成普通行 ⇒ 行消失(插件页显示"不包含任何组件",2026-10-16 实测踩过);
+# 只在 profile 里用 insert 创建 ⇒ 行在,但保存永远报
+#   settings/rejected: Configuration for "mailbox" is overridden by a home patch or command-line overlay
+- insert:
+    - id: mailbox
+      name: "dsh-postbox"
+      config: {}
+      # ↑ config 故意留空:账号全部在运行层维护(见上方说明)。
+      #   注意 `config: {}` 这一行本身不可省 —— insert 行是「创建行」的载体,
+      #   删掉 config 会让配置页失去该命名空间的落点。

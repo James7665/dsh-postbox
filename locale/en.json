@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Mailbox · Outlook / Hotmail",
+    "description": "Read, send and archive Outlook / Hotmail mail inside DeepSeek Harness: OAuth2 device-code sign-in, per-account panels, local full-text archive, and desktop notifications that surface one-time codes. Zero-dependency pure Node.",
+    "detail": "docs/DETAIL.md"
+  }
+}

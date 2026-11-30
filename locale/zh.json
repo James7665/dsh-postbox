@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "邮箱 · Outlook / Hotmail",
+    "description": "在 DeepSeek Harness 里收发 Outlook / Hotmail:OAuth2 设备码登录、多账户面板、本地全文归档、带验证码的桌面通知。零依赖纯 Node 实现。",
+    "detail": "docs/DETAIL.md"
+  }
+}

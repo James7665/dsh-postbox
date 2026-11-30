@@ -1,0 +1,61 @@
+{
+  "name": "dsh-postbox",
+  "version": "0.2.0",
+  "description": "Outlook / Hotmail mail inside DSH: OAuth2 device-code auth, IMAP/SMTP, local archive with full-text search, IM notifications with one-time-code extraction. Zero-dependency pure Node.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "mailbox",
+    "email",
+    "outlook",
+    "hotmail",
+    "imap",
+    "smtp",
+    "oauth2"
+  ],
+  "engines": {
+    "node": ">=22.19"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib/*.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "docs/*.md"
+  ],
+  "meta": {
+    "title": "Personal Mailbox",
+    "description": "通用个人邮箱工具(Outlook/Hotmail):OAuth2 设备码授权、多账户、IMAP/SMTP 邮件收发、本地归档检索、验证码推送。零依赖纯 Node 实现。"
+  },
+  "icon": "./icon.svg",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "3.18.4"
+  }
+}
