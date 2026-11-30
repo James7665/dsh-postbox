@@ -37,10 +37,13 @@ jobs:
       - name: 全套离线断言
         run: node ${{ matrix.sqliteFlag }} test/run.mjs
 
-      - name: 打包清单体检(恰好 34 个文件,且不含内部文件)
+      # 35 = 当前随包发布的文件数。增删随包文件时**必须同步改这里**
+      # (否则这条检查会把正常发布挡下来 —— 0.2.3 加 docs/USAGE.md 时就是这样踩的)。
+      - name: 打包清单体检(恰好 35 个文件,且不含内部文件)
         run: |
           npm pack --dry-run --json > pack.json
           node -e '
+            const EXPECTED = 35;
             const raw = require("node:fs").readFileSync("pack.json", "utf8");
             const info = JSON.parse(raw)[0];
             const files = (info.files || []).map((f) => f.path);
@@ -51,8 +54,12 @@ jobs:
               console.error("内部文件被打进包里:", bad);
               process.exit(1);
             }
-            if (count !== 34) {
-              console.error(`打包文件数应为 34,实际 ${count}`);
+            if (!files.includes("docs/USAGE.md")) {
+              console.error("使用说明 docs/USAGE.md 没有进包");
+              process.exit(1);
+            }
+            if (count !== EXPECTED) {
+              console.error(`打包文件数应为 ${EXPECTED},实际 ${count}`);
               process.exit(1);
             }
           '
