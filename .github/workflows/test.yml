@@ -31,6 +31,9 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
 
+      - name: 安装运行时依赖(测试会 import @deepseek-ai/schemastery)
+        run: npm ci --no-audit --no-fund
+
       - name: 全套离线断言
         run: node ${{ matrix.sqliteFlag }} test/run.mjs
 
