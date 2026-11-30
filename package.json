@@ -1,6 +1,6 @@
 {
   "name": "dsh-postbox",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Outlook / Hotmail mail inside DSH: OAuth2 device-code auth, IMAP/SMTP, local archive with full-text search, IM notifications with one-time-code extraction. Zero-dependency pure Node.",
   "type": "module",
   "license": "MIT",

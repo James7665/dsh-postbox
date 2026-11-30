@@ -40,7 +40,7 @@ dsh plugin --profile desktop add github:<owner>/dsh-postbox
 
 `<owner>` 就是仓库地址里的账号名。
 
-或下载本仓库 Releases 里的 `dsh-postbox-0.2.2.tgz`,在「插件」页里选那个文件安装。
+或下载本仓库 Releases 里的 `dsh-postbox-0.2.3.tgz`,在「插件」页里选那个文件安装。
 
 装好后到「设置 → 插件 → 邮箱 · Outlook / Hotmail → 配置」绑定账号(设备码三步)。
 
@@ -53,4 +53,5 @@ dsh plugin --profile desktop add github:<owner>/dsh-postbox
 
 ## 文档
 
-完整说明(字段、schema、故障排查、设计取舍)见仓库 README;接口面共 14 个工具(`write.enabled=true` 时 16 个)。
+- **使用说明(推荐先读)**:`docs/USAGE.md` —— 安装、开 IMAP、设备码授权、配置页每一块、日常说法、验证码与通知、常见问题。
+- 完整技术说明(字段、schema、故障排查、设计取舍)见仓库 README;接口面共 14 个工具(`write.enabled=true` 时 16 个)。

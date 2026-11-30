@@ -23,7 +23,7 @@
 dsh plugin --profile desktop add npm:dsh-postbox
 ```
 
-需要钉住版本就写 `npm:dsh-postbox@0.2.2`。
+需要钉住版本就写 `npm:dsh-postbox@0.2.3`。
 
 **从 GitHub 装(想跟主干,或 npm 不可达时):**
 
@@ -33,7 +33,7 @@ dsh plugin --profile desktop add github:<owner>/dsh-postbox
 
 把 `<owner>` 换成仓库地址里的账号名(就是本页 URL 里 `github.com/` 后面那一段)。
 
-**从 tarball 装(不想用 git 的话):** 下载 Releases 里的 `dsh-postbox-0.2.2.tgz`,
+**从 tarball 装(不想用 git 的话):** 下载 Releases 里的 `dsh-postbox-0.2.3.tgz`,
 在「设置 → 插件 → 添加插件」里选这个文件。
 
 装完在 **设置 → 插件 → 「邮箱 · Outlook / Hotmail」→ 配置** 里点「立即授权」,
@@ -41,6 +41,9 @@ dsh plugin --profile desktop add github:<owner>/dsh-postbox
 
 > 关于 npm 站点:某些网络下 `www.npmjs.com` 会被 Cloudflare 拦(403),那只影响**浏览/登录**,
 > 不影响安装 —— `dsh plugin add npm:...` 走的是 `registry.npmjs.org`,始终可达。
+
+> **第一次用看这份**:[`docs/USAGE.md`](docs/USAGE.md) —— 从开 IMAP、设备码授权,
+> 到配置页每一块、日常怎么说人话、验证码与通知、常见问题的完整说明(面向使用者,不是开发者)。
 
 ## ⚠️ 前置条件(必读,否则一定连不上)
 
@@ -527,6 +530,8 @@ node tools/docs-audit.mjs   # 再跑一遍全套并比对**两份公开文档(RE
 - `lib/settings.js` — **运行时设置层**:字段表 / 逐字段校验 / 原子落盘 / 分层叠加 / 差异计算
 - `lib/tool.js` — 工具定义辅助(defineTool)
 - `tools/inspect.mjs` — 运维自检:日志/健康快照/运行时设置/IM 配置/归档库统计
+- `docs/USAGE.md` — **面向使用者的完整使用说明**(安装/授权/配置页/日常用法/验证码/FAQ/隐私)
+- `docs/DETAIL.md` — 插件市场详情页(一行功能图 + 能力清单 + 安装)
 - `tools/docs-audit.mjs` — 文档口径核对:跑全套后比对两份公开文档(README/ROADMAP)里写的断言数/套件数(0 = 一致)
 - `cordis.patch.yml` — cordis 行插入(**注意**:仅当包被列入 profile `bundles` 时生效;当前由 profile 自己的 patch insert)
 - `ROADMAP.md` — **Phase 2 计划书**(v1.4;M0–M7 已完成,M8 待收尾)
