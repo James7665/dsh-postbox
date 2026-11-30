@@ -1,5 +1,9 @@
 # dsh-postbox — 通用个人邮箱 DSH 插件
 
+[![test](https://github.com/James7665/dsh-postbox/actions/workflows/test.yml/badge.svg)](https://github.com/James7665/dsh-postbox/actions/workflows/test.yml)
+[![npm](https://img.shields.io/npm/v/dsh-postbox.svg)](https://www.npmjs.com/package/dsh-postbox)
+[![license](https://img.shields.io/npm/l/dsh-postbox.svg)](LICENSE)
+
 从零实现的**纯 Node、零依赖**通用个人邮箱插件(不需要任何第三方运行时包)。
 支持 Outlook/Hotmail 等 Microsoft 个人邮箱,OAuth2 设备码流授权,多账户 + 细节配置,
 只提供基础邮件客户端能力:授权、收发、归档检索、通知;不做任何行业或业务流程定制。
@@ -123,7 +127,7 @@ llm:
     allowAttachments: false      # ⚠️ 恒为 false:附件永不外送(显式 true 也会被拒)
 ```
 - 每账户独立覆盖任意字段;缺省取 Microsoft 个人邮箱默认值。
-- **设置卡卡片化**(2026-10-30,`ui-design/MailboxSettings.jsx` 参考实现移植进生产,antd → h() 无构建):
+- **设置卡卡片化**(2026-10-30,参考设计稿移植进生产,antd → h() 无构建):
   「📬 通知与消息投递」基础卡(机器人/目标/刷新候选/每日汇总/免打扰)→ 「▶ 高级策略」折叠
   (通知策略/后台检测/归档与保留)→ 「📧 已绑定的邮箱账户」卡(授权徽标点、部署配置 tag、
   同步 N 个文件夹、📝编辑/🗑️删除;添加/编辑走 Modal:邮箱主键编辑时只读、FolderPicker
