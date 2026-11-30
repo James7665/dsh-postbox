@@ -448,7 +448,7 @@ mailbox_update(action="reset")                           # 清掉卡住的本地
 ## 测试(纯离线,不需要网络与令牌)
 
 ```bash
-node test/run.mjs      # 2633 个断言 / 30 个套件:Phase 1 全部已知缺陷 + 存储层 + watcher + 通知
+node test/run.mjs      # 2636 个断言 / 30 个套件:Phase 1 全部已知缺陷 + 存储层 + watcher + 通知
                        # + 运行时设置层 + 配置页契约 + 浏览器半边 + 配置卡片 + 回环桥 + 邮件提示栏
                        # + 全文检索 + M4 工具面 + M7 语义/隐私护栏 + 自更新 + 日志 + SMTP 护栏 + 文档一致性(纯离线)
 node tools/docs-audit.mjs   # 再跑一遍全套并比对**两份公开文档(README/ROADMAP)里写的断言数/套件数**是否等于真实结果
@@ -488,7 +488,7 @@ node tools/docs-audit.mjs   # 再跑一遍全套并比对**两份公开文档(RE
 - `test/fixtures/fetch_raw.bin` — 真实抓取的 IMAP 响应与邮件字节(勿改)
 
 > 测试在 **PATH node 与 DSH 宿主 node**(Electron 捆绑的 v24.x)上各跑一遍,两个都必须绿。
-> ✅ 当前基线:**2633 passed / 0 failed**(30 套件)。文档里的数字由 `test/docs.test.mjs` + `node tools/docs-audit.mjs` 守住。
+> ✅ 当前基线:**2636 passed / 0 failed**(30 套件)。文档里的数字由 `test/docs.test.mjs` + `node tools/docs-audit.mjs` 守住。
 > 自动化测不到的「真机 checklist」属内部运维记录,不随包发布。
 
 ## 文件

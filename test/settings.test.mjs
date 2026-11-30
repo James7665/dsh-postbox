@@ -244,6 +244,15 @@ export async function run(h) {
       h.check("只读目录写入失败并报错", !r6.ok && /失败/.test(String(r6.error)));
     }
     try { fs.chmodSync(path.join(dir, "ro"), 0o700); } catch { /* ignore */ }
+
+    // 落盘失败必须是 {ok:false},不能把异常抛给配置页(否则保存时整片崩)
+    const st5 = new SettingsStore(path.join(dir, "broken", "settings.json"));
+    st5.write = () => { throw new Error("模拟磁盘写失败"); };
+    const r7 = st5.update({ notify: { botId: "y" } });
+    h.check("update 落盘失败 → ok:false 且带原因", r7.ok === false && /模拟磁盘写失败/.test(String(r7.error)));
+    const r8 = st5.reset();
+    h.check("reset 落盘失败 → ok:false 且带原因", r8.ok === false && /模拟磁盘写失败/.test(String(r8.error)));
+    h.eq("失败后内存值没被改脏", st5.get(), {});
   }
 
   // ---------------------------------------------------------------- 分层叠加
