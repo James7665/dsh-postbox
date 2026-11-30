@@ -25,7 +25,7 @@ dsh plugin --profile desktop add github:<owner>/dsh-postbox
 
 把 `<owner>` 换成仓库地址里的账号名(就是本页 URL 里 `github.com/` 后面那一段)。
 
-**从 tarball 装(不想用 git 的话):** 下载 Releases 里的 `dsh-postbox-0.2.0.tgz`,
+**从 tarball 装(不想用 git 的话):** 下载 Releases 里的 `dsh-postbox-0.2.1.tgz`,
 在「设置 → 插件 → 添加插件」里选这个文件。
 
 装完在 **设置 → 插件 → 「邮箱 · Outlook / Hotmail」→ 配置** 里点「立即授权」,
@@ -425,7 +425,7 @@ mailbox_update(action="reset")                           # 清掉卡住的本地
       name: "dsh-postbox"
       config:
         update:
-          source: "npm:@your-scope/mailbox"   # 或 "github:owner/repo"
+          source: "github:<owner>/dsh-postbox"   # 从 npm 装的话写 "npm:dsh-postbox"
 ```
 
 不写则按安装形态自动推导(`github:` 装的会从 codeload URL 反解出 owner/repo)。
@@ -489,6 +489,7 @@ node tools/docs-audit.mjs   # 再跑一遍全套并比对**两份公开文档(RE
 
 > 测试在 **PATH node 与 DSH 宿主 node**(Electron 捆绑的 v24.x)上各跑一遍,两个都必须绿。
 > ✅ 当前基线:**2636 passed / 0 failed**(30 套件)。文档里的数字由 `test/docs.test.mjs` + `node tools/docs-audit.mjs` 守住。
+> 注:其中 5 条是 Windows 专属的 ACL/权限断言(`hardenWindowsAcl` 在非 Windows 上直接返回),所以在 Linux/macOS 上实跑是 **2631** 条 —— 这是口径差异,不是缺测。
 > 自动化测不到的「真机 checklist」属内部运维记录,不随包发布。
 
 ## 文件
