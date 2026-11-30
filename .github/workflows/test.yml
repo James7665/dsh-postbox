@@ -1,0 +1,58 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-suite:
+    name: 离线测试(node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Node 22 的 node:sqlite 还在 flag 后面;24 起无需 flag
+          - node: 22
+            sqliteFlag: --experimental-sqlite
+          - node: 24
+            sqliteFlag: ""
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: 全套离线断言
+        run: node ${{ matrix.sqliteFlag }} test/run.mjs
+
+      - name: 文档口径与实际运行一致
+        run: node ${{ matrix.sqliteFlag }} tools/docs-audit.mjs
+
+      - name: 打包清单体检(恰好 34 个文件,且不含内部文件)
+        run: |
+          npm pack --dry-run --json > pack.json
+          node -e '
+            const raw = require("node:fs").readFileSync("pack.json", "utf8");
+            const info = JSON.parse(raw)[0];
+            const files = (info.files || []).map((f) => f.path);
+            const count = info.entryCount ?? files.length;
+            console.log("packed files:", count);
+            const bad = files.filter((p) => /^(test|tools|\.github)\//.test(p) || p === "ROADMAP.md");
+            if (bad.length) {
+              console.error("内部文件被打进包里:", bad);
+              process.exit(1);
+            }
+            if (count !== 34) {
+              console.error(`打包文件数应为 34,实际 ${count}`);
+              process.exit(1);
+            }
+          '
