@@ -1,0 +1,140 @@
+{
+  "format": 1,
+  "title": {
+    "en": "dsh-postbox",
+    "zh-hans": "dsh-postbox 邮箱"
+  },
+  "description": {
+    "en": "Outlook / Hotmail mail inside DeepSeek Harness: device-code OAuth, local archive, IM notifications with one-time codes.",
+    "zh-hans": "在 DeepSeek Harness 里收发 Outlook / Hotmail 邮件:设备码授权、本地归档检索、把验证码推到 IM。"
+  },
+  "metadata": {
+    "categories": {
+      "email": {
+        "title": {
+          "en": "Email",
+          "zh-hans": "邮件"
+        }
+      }
+    },
+    "labels": {
+      "outlook": {
+        "title": {
+          "en": "Outlook / Hotmail",
+          "zh-hans": "Outlook / Hotmail"
+        }
+      },
+      "notifications": {
+        "title": {
+          "en": "IM notifications",
+          "zh-hans": "IM 通知"
+        }
+      },
+      "archive": {
+        "title": {
+          "en": "Local archive",
+          "zh-hans": "本地归档"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-postbox",
+      "title": {
+        "en": "Mailbox · Outlook / Hotmail",
+        "zh-hans": "邮箱 · Outlook / Hotmail"
+      },
+      "description": {
+        "en": "Read, search, send and be notified about Outlook / Hotmail mail without leaving the chat. Surfaces one-time codes in notifications and keeps a searchable local archive.",
+        "zh-hans": "不离开对话就能读、搜、发 Outlook / Hotmail 邮件;通知里直接给出验证码,并保留可检索的本地归档。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMiIgeT0iMTQiIHdpZHRoPSI2MCIgaGVpZ2h0PSI0MCIgcng9IjYiIGZpbGw9IiMyYjZjYjAiLz48cGF0aCBkPSJNNCAxNmwyOCAyMiAyOC0yMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiLz48Y2lyY2xlIGN4PSI0IiBjeT0iMTYiIHI9IjQiIGZpbGw9IiNmNmFkNTUiLz48L3N2Zz4K",
+      "author": "James Sun",
+      "homepage": "https://github.com/James7665/dsh-postbox",
+      "repository": {
+        "url": "https://github.com/James7665/dsh-postbox.git"
+      },
+      "metadata": {
+        "category": "email",
+        "keywords": [
+          "email",
+          "outlook",
+          "hotmail",
+          "imap",
+          "smtp",
+          "oauth2",
+          "mailbox",
+          "notifications"
+        ],
+        "labels": [
+          "outlook",
+          "notifications",
+          "archive"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.2.1",
+          "publishTimestamp": 1796054607,
+          "source": {
+            "type": "npm",
+            "registry": "https://registry.npmjs.org"
+          },
+          "description": {
+            "en": "Mailbox · Outlook / Hotmail 0.2.1",
+            "zh-hans": "邮箱 · Outlook / Hotmail 0.2.1"
+          }
+        },
+        {
+          "version": "0.2.2",
+          "publishTimestamp": 1796054966,
+          "source": {
+            "type": "npm",
+            "registry": "https://registry.npmjs.org"
+          },
+          "description": {
+            "en": "Mailbox · Outlook / Hotmail 0.2.2",
+            "zh-hans": "邮箱 · Outlook / Hotmail 0.2.2"
+          }
+        },
+        {
+          "version": "0.2.3",
+          "publishTimestamp": 1796056815,
+          "source": {
+            "type": "npm",
+            "registry": "https://registry.npmjs.org"
+          },
+          "description": {
+            "en": "Mailbox · Outlook / Hotmail 0.2.3",
+            "zh-hans": "邮箱 · Outlook / Hotmail 0.2.3"
+          }
+        },
+        {
+          "version": "0.2.4",
+          "publishTimestamp": 1796058040,
+          "source": {
+            "type": "npm",
+            "registry": "https://registry.npmjs.org"
+          },
+          "description": {
+            "en": "Mailbox · Outlook / Hotmail 0.2.4",
+            "zh-hans": "邮箱 · Outlook / Hotmail 0.2.4"
+          }
+        },
+        {
+          "version": "0.2.5",
+          "publishTimestamp": 1796086129,
+          "source": {
+            "type": "npm",
+            "registry": "https://registry.npmjs.org"
+          },
+          "description": {
+            "en": "Mailbox · Outlook / Hotmail 0.2.5",
+            "zh-hans": "邮箱 · Outlook / Hotmail 0.2.5"
+          }
+        }
+      ]
+    }
+  ]
+}

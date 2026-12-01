@@ -37,6 +37,11 @@ jobs:
       - name: 全套离线断言
         run: node ${{ matrix.sqliteFlag }} test/run.mjs
 
+      # 市场索引用的是宿主自己的解析器(@deepseek-ai/dsh-plugin-market-index),
+      # 所以这条校验和生产读取同一份规则,不是另写一套近似实现。
+      - name: 插件市场索引自检
+        run: node tools/market-check.mjs
+
       # 35 = 当前随包发布的文件数。增删随包文件时**必须同步改这里**
       # (否则这条检查会把正常发布挡下来 —— 0.2.3 加 docs/USAGE.md 时就是这样踩的)。
       - name: 打包清单体检(恰好 35 个文件,且不含内部文件)

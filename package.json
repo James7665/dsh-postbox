@@ -1,6 +1,6 @@
 {
   "name": "dsh-postbox",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Outlook / Hotmail mail inside DSH: OAuth2 device-code auth, IMAP/SMTP, local archive with full-text search, IM notifications with one-time-code extraction. Zero-dependency pure Node.",
   "type": "module",
   "license": "MIT",
@@ -66,5 +66,8 @@
   "homepage": "https://github.com/James7665/dsh-postbox#readme",
   "bugs": {
     "url": "https://github.com/James7665/dsh-postbox/issues"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-plugin-market-index": "0.2.1-alpha.4"
   }
 }

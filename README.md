@@ -49,6 +49,22 @@ dsh plugin --profile desktop add github:<owner>/dsh-postbox
 > **第一次用看这份**:[`docs/USAGE.md`](docs/USAGE.md) —— 从开 IMAP、设备码授权,
 > 到配置页每一块、日常怎么说人话、验证码与通知、常见问题的完整说明(面向使用者,不是开发者)。
 
+## 插件市场索引(format 1)
+
+仓库里自带一份单文件索引 `market/index.json`,把它的 URL 加进 **设置 → 插件市场 → 索引**,
+就能在市场里搜到 `dsh-postbox` 并一键安装(索引里只声明 npm 源,安装仍走 `plugin_manager` 的确认流程)。
+
+```
+https://cdn.jsdelivr.net/gh/James7665/dsh-postbox@main/market/index.json
+https://raw.githubusercontent.com/James7665/dsh-postbox/main/market/index.json
+```
+
+- 索引由 `@deepseek-ai/dsh-plugin-market-index` 的 `parseMarketIndex` 校验(格式 1:必须 `format: 1`、
+  `title` 至少含 `en`、版本按 SemVer 降序、`publishTimestamp` 是 Unix 秒、图标走 `data:` 内联),
+  CI 之外可用 `node tools/market-check.mjs` 本地复验。
+- 换版本只改索引里的 `versions`(每条 `version` + `publishTimestamp` + `source`),**不需要重新发版**;
+  索引本身不是包的一部分(`files` 白名单不含 `market/`),所以不进 npm tarball。
+
 ## ⚠️ 前置条件(必读,否则一定连不上)
 
 **Outlook.com / Hotmail 必须先在网页端开启 POP/IMAP,插件才能收信。**
